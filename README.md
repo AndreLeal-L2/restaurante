@@ -33,4 +33,6 @@ A direção visual segue MengTo/Skills na revisão e822e1e, com Image to Code, E
 
 ## Movimento
 
-As gravuras da faixa de horários rodam à vez e param fora do ecrã. O botão no canto superior direito permite parar e iniciar a rotação. O navegador guarda a preferência localmente na chave `horarios.rotationStopped`. Com movimento reduzido, as gravuras começam paradas e as animações de entrada ficam desativadas. Sem JavaScript, a faixa permanece estática e as ligações continuam disponíveis.
+A faixa de horários desliza da direita para a esquerda. O botão fixo permite pausar e retomar no mesmo ponto. O movimento suspende-se durante a leitura com o rato ou o teclado e quando a faixa sai do ecrã. É possível deslizar a faixa com o dedo mesmo em pausa.
+
+A preferência de pausa é guardada localmente em `horarios.rotationStopped`. Ao abrir a página com a pausa guardada ou com movimento reduzido, os horários aparecem em formato estático até ativar o movimento. Sem JavaScript as ligações permanecem acessíveis.

@@ -39,22 +39,14 @@ h1{font-size:clamp(88px,10.45vw,160px);line-height:.96;letter-spacing:-.063em;ma
 .actions{gap:36px;font-size:clamp(16px,1.21vw,19px)}
 .text-link{text-decoration:underline;text-underline-offset:var(--space-xs)}
 .sun{position:absolute;bottom:7%;right:0;width:clamp(88px,9vw,140px);height:auto;color:var(--ivory);stroke-width:1.6;filter:drop-shadow(0 1px 3px var(--night))}
-#horarios{position:relative;background:var(--vellum);border-bottom:1px solid var(--line)}
-#rotation{position:absolute;z-index:1;right:max(6px,calc((100% - 1490px)/2));top:6px;display:grid;place-items:center;width:44px;padding:0;border-radius:50%}
-#rotation svg{width:34px;height:34px;border:1px solid var(--muted);border-radius:50%;padding:7px;stroke-width:3.5}
-#rotation:hover svg,#rotation:focus-visible svg{background:var(--color-accent);border-color:transparent}
-#rotation .play{fill:currentColor;stroke-width:1}
-.rotating .play,#horarios:not(.rotating) .pause{display:none}
-.rotating .print{animation:turn 6.6s ease-in-out infinite paused}
-.rotating.in-view .print{animation-play-state:running}
-.rotating a:nth-child(2) .print{animation-delay:-4.4s}
-.rotating a:nth-child(3) .print{animation-delay:-2.2s}
-@keyframes turn{
- 0%{transform:perspective(520px) translateY(0) rotateY(0turn)}
- 33.333%{transform:perspective(520px) translateY(-5px) rotateY(1turn)}
- 66.667%{transform:perspective(520px) translateY(3px) rotateY(1turn)}
- 100%{transform:perspective(520px) translateY(0) rotateY(1turn)}
-}
+#horarios{background:var(--vellum);border-bottom:1px solid var(--line)}
+.strip-layout{display:flex;flex-direction:row-reverse;align-items:center;gap:clamp(8px,1.5vw,24px)}
+#strip-toggle{flex:none;display:grid;place-items:center;width:44px;padding:0;border:1px solid var(--line);border-radius:var(--radius)}
+#strip-toggle svg{width:18px;height:18px;stroke-width:3}
+#strip-toggle:hover,#strip-toggle:focus-visible{background:var(--color-accent);border-color:transparent}
+#strip-toggle .play{fill:currentColor;stroke-width:1}
+.moving .play,#horarios:not(.moving) .pause{display:none}
+.marquee{min-width:0;flex:1}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));padding-block:32px}
 .info a{padding-inline:8%;gap:5%;line-height:1.5}
 .info a+a{border-left:1px solid var(--line)}
@@ -161,6 +153,26 @@ body:has(dialog[open]){overflow:hidden}
  .sun{width:56px;bottom:40%}.bar .brand{font-size:19px}.bar{gap:var(--space-2xs)}.logo{width:34px}
  .brand{gap:var(--space-2xs)}.actions{gap:var(--space-md)}.actions .btn{padding-inline:var(--space-sm)}
 }
+/* Both groups fill at least one viewport, so the join is never visible. */
+.marquee.loop{
+ --edge:min(6%,70px);
+ overflow:clip;touch-action:pan-y pinch-zoom;
+ mask-image:linear-gradient(90deg,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent);
+}
+.loop .track{display:flex;width:max-content;min-width:200%;background:var(--vellum)}
+.loop .info{display:flex;flex:1 0 auto;padding-block:clamp(20px,2.2vw,32px)}
+.loop .info a{
+ flex:1 0 auto;flex-direction:row;justify-content:center;gap:clamp(12px,1.6vw,28px);
+ padding:0 clamp(26px,3vw,54px);border:0;border-left:1px solid var(--line);
+ white-space:nowrap;text-align:left;outline-offset:-3px;
+}
+.loop .print{width:clamp(88px,9vw,140px)}
+@media(max-width:680px){
+ .strip-layout{width:96%;margin-left:0}
+ .loop .info a{padding-inline:18px;font-size:14px}
+ .loop .print{width:clamp(66px,21vw,94px)}
+ .loop .info strong{font-size:24px}
+}
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
  .intro h1,.intro p,.actions{animation:enter .72s var(--ease-out) backwards}
@@ -170,8 +182,8 @@ body:has(dialog[open]){overflow:hidden}
  .panels article:not([hidden]),dialog[open]{animation:enter .46s var(--ease-out)}
  header .cover{animation:warm 4s var(--ease-out)}
  .arrived{animation:rise .75s var(--ease-out) backwards}
- .info a:nth-child(2),.meals,#contactos p{animation-delay:80ms}
- .info a:nth-child(3),.panels,#contactos .map{animation-delay:150ms}
+ .meals,#contactos p{animation-delay:80ms}
+ .panels,#contactos .map{animation-delay:150ms}
  #contactos .direct,#contactos .rating{animation-delay:220ms}
  .pictures.arrived{animation-name:serve;animation-duration:1s}
  @supports (animation-timeline:view()){

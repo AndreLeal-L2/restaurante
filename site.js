@@ -41,43 +41,112 @@ tabs.forEach((tab, i) => {
     tabs[target].focus()
   }
 })
-document.querySelectorAll('[data-meal]').forEach(link => {
-  link.onclick = () => chooseMeal(Number(link.dataset.meal))
+byId('details').addEventListener('click', event => {
+  const link = event.target.closest('[data-meal]')
+  if (link) chooseMeal(Number(link.dataset.meal))
 })
 chooseMeal(0)
 meals.hidden = false
 
-const strip = byId('horarios')
-const rotation = byId('rotation')
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-const rotationKey = 'horarios.rotationStopped'
-let stopped = false
-try { stopped = localStorage.getItem(rotationKey) === 'yes' } catch {}
 
-function setRotation(running) {
-  strip.classList.toggle('rotating', running)
-  // Only an explicit play action overrides the device's reduced motion setting.
-  strip.querySelectorAll('.print').forEach(image => {
-    image.classList.toggle('keep-motion', running && reducedMotion.matches)
+function setupMarquee() {
+  const strip = byId('horarios')
+  const button = byId('strip-toggle')
+  const viewport = byId('details')
+  const track = viewport.querySelector('.track')
+  const group = track.querySelector('.info')
+  if (!track.animate) return
+
+  const storageKey = 'horarios.rotationStopped'
+  const hover = matchMedia('(hover: hover)')
+  let stopped = false
+  try { stopped = localStorage.getItem(storageKey) === 'yes' } catch {}
+  let running = !stopped && !reducedMotion.matches
+  let visible = true
+  let animation
+  let drag
+  const duration = 32000
+
+  function startLoop() {
+    const copy = group.cloneNode(true)
+    copy.setAttribute('aria-hidden', 'true')
+    copy.querySelectorAll('a').forEach(link => link.tabIndex = -1)
+    track.append(copy)
+    viewport.classList.add('loop')
+    animation = track.animate([
+      {transform:'translateX(0)'}, {transform:'translateX(-50%)'}
+    ], {duration, iterations:Infinity, easing:'linear'})
+  }
+
+  function sync() {
+    if (running && !animation) startLoop()
+    strip.classList.toggle('moving', running)
+    button.title = running ? 'Pausar faixa' : 'Retomar faixa'
+    button.setAttribute('aria-label', button.title)
+    if (!animation) return
+    const reading = (hover.matches && viewport.matches(':hover')) ||
+      viewport.querySelector(':focus-visible')
+    if (running && visible && !reading && !drag) animation.play()
+    else animation.pause()
+  }
+
+  button.hidden = false
+  button.onclick = () => {
+    running = !running
+    stopped = !running
+    try { localStorage.setItem(storageKey, stopped ? 'yes' : 'no') } catch {}
+    sync()
+  }
+  reducedMotion.addEventListener('change', () => {
+    running = !stopped && !reducedMotion.matches
+    sync()
   })
-  rotation.title = running ? 'Parar rotação das imagens' : 'Iniciar rotação das imagens'
-  rotation.setAttribute('aria-label', rotation.title)
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    visibility.observe(strip)
+  }
+  viewport.addEventListener('mouseenter', sync)
+  viewport.addEventListener('mouseleave', sync)
+  viewport.addEventListener('focusin', event => {
+    const link = event.target
+    if (!animation || !link.matches(':focus-visible')) return
+    sync()
+    const bounds = viewport.getBoundingClientRect()
+    const item = link.getBoundingClientRect()
+    if (item.left < bounds.left || item.right > bounds.right) {
+      const offset = item.left - group.getBoundingClientRect().left
+      animation.currentTime = duration * offset / group.getBoundingClientRect().width
+    }
+  })
+  viewport.addEventListener('focusout', () => requestAnimationFrame(sync))
+
+  // Allow touch users to browse the whole schedule even while paused.
+  viewport.addEventListener('pointerdown', event => {
+    if (!animation || event.pointerType !== 'touch' || !event.isPrimary) return
+    drag = {x:event.clientX, time:animation.currentTime, width:group.getBoundingClientRect().width}
+    sync()
+  })
+  viewport.addEventListener('pointermove', event => {
+    if (!drag || !event.isPrimary) return
+    const time = drag.time + (drag.x - event.clientX) * duration / drag.width
+    animation.currentTime = ((time % duration) + duration) % duration
+  })
+  function endDrag(event) {
+    if (!drag || !event.isPrimary) return
+    drag = null
+    sync()
+  }
+  viewport.addEventListener('pointerup', endDrag)
+  viewport.addEventListener('pointercancel', endDrag)
+  sync()
 }
-setRotation(!stopped && !reducedMotion.matches)
-rotation.hidden = false
-rotation.onclick = () => {
-  stopped = strip.classList.contains('rotating')
-  setRotation(!stopped)
-  try { localStorage.setItem(rotationKey, stopped ? 'yes' : 'no') } catch {}
-}
-reducedMotion.addEventListener('change', () => setRotation(!stopped && !reducedMotion.matches))
+setupMarquee()
 
 if ('IntersectionObserver' in window) {
-  const visibility = new IntersectionObserver(([entry]) => {
-    strip.classList.toggle('in-view', entry.isIntersecting)
-  })
-  visibility.observe(strip)
-
   // Content stays visible without JavaScript and enters just once per visit.
   const entrance = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -89,10 +158,8 @@ if ('IntersectionObserver' in window) {
       el.addEventListener('focusin', () => el.classList.remove('arrived'), {once:true})
     }
   })
-  document.querySelectorAll('.info a, .menu > *, #contactos .wrap > *, footer .wrap')
+  document.querySelectorAll('.menu > *, #contactos .wrap > *, footer .wrap')
     .forEach(el => entrance.observe(el))
-} else {
-  strip.classList.add('in-view')
 }
 
 const dialog = document.querySelector('dialog')
