@@ -16,12 +16,12 @@ A raiz conserva o modelo aprovado e a publicação anterior. Cada pasta em
 
 Adicione a pasta do restaurante à lista em `demos.json` apenas quando estiver pronto.
 Execute `python3 publicar.py` e `python3 -m http.server 8117 --bind 127.0.0.1 --directory dist`.
-A pasta dist é regenerada. A raiz apresenta o catálogo público e cada restaurante
+A pasta dist é regenerada. A raiz e o erro 404 na Vercel pedem para reabrir o link recebido. Cada restaurante
 tem um link direto como `/planeta-brasil/`. Noindex não é controlo de acesso.
 
 Use um único projeto Vercel, com a raiz do repo e preset Other. O vercel.json da
 raiz seleciona o comando e a saída. Só o conteúdo de public dos clientes listados
-entra no catálogo. As configurações individuais continuam disponíveis para
+é publicado juntamente com o aviso. Qualquer pessoa com o endereço pode abrir a demonstração. As configurações individuais continuam disponíveis para
 publicação separada. Para prospeção comercial use um plano compatível.
 
 ## Referência do modelo original

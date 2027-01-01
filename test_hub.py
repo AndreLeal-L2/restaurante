@@ -32,3 +32,22 @@ class HubTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 hub.create('teste')
             self.assertNotIn('Teste &amp; Cia', (original / 'index.html').read_text())
+
+
+class PublicacaoTest(unittest.TestCase):
+    def test_sem_catalogo(self):
+        from publicar import publish
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / 'acesso.html').write_bytes((hub.ROOT / 'acesso.html').read_bytes())
+            (root / 'demos.json').write_text('["cliente-teste"]')
+            site = root / 'clientes/cliente-teste/public'
+            site.mkdir(parents=True)
+            (site / 'index.html').write_text('Demonstração')
+            publish(root)
+            for name in ['index.html', '404.html']:
+                page = (root / 'dist' / name).read_text()
+                self.assertIn('Volte a abrir o link', page)
+                self.assertNotIn('cliente-teste', page)
+                self.assertNotIn('<a ', page)
+            self.assertEqual((root / 'dist/cliente-teste/index.html').read_text(), 'Demonstração')
