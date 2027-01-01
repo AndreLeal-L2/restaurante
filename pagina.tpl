@@ -64,7 +64,7 @@
  </div>
 </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#inicio">$name</a><small>Imagens dos pratos ilustrativas</small><a class="instagram" href="$instagram"><svg aria-hidden="true"><use href="#ig"/></svg>Instagram</a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#inicio">$name</a><a class="instagram" href="$instagram"><svg aria-hidden="true"><use href="#ig"/></svg>Instagram</a></div></footer>
 <dialog aria-labelledby="title">
 <form method="dialog"><button aria-label="Fechar" id="close">×</button></form>
 <h2 id="title">Reservar mesa</h2>
