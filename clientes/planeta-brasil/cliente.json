@@ -1,0 +1,62 @@
+{
+  "name": "Planeta Brasil",
+  "logo": "assets/logo.jpg",
+  "photo": "assets/churrasco.webp",
+  "alt": "Picanha fatiada com vinagrete e farofa, imagem ilustrativa",
+  "headline": [
+    "O Brasil",
+    "à mesa."
+  ],
+  "description": "Buffet brasileiro e rodízio de carnes em Beiriz, Póvoa de Varzim.",
+  "phone": "+351 966 137 785",
+  "instagram": "https://www.instagram.com/planetabrasil_restaurante/",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Planeta+Brasil+Buffet+Brasileiro+Beiriz&query_place_id=ChIJwWoGUABFJA0RjUEJM3m1olk",
+  "address": "Rua do Abade Martins de Faria, 460",
+  "city": "4495-371 Beiriz, Póvoa de Varzim",
+  "rating": "4,7",
+  "zone": "Europe/Lisbon",
+  "cuisine": "Brasileira",
+  "services": [
+    {
+      "label": "Almoço",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "when": "Todos os dias",
+      "start": "12:00",
+      "end": "15:00",
+      "title": "Buffet à vontade",
+      "text": "Sirva-se dos pratos quentes e acompanhamentos do dia. De segunda a sábado, a diária inclui uma bebida e café.",
+      "price": "Diária a partir de 12 €",
+      "image": "assets/buffet.webp",
+      "alt": "Costela assada com arroz, feijão preto e farofa",
+      "presentation": "buffet"
+    },
+    {
+      "label": "Jantar",
+      "days": [
+        5,
+        6
+      ],
+      "when": "Sexta e sábado",
+      "start": "19:00",
+      "end": "23:00",
+      "title": "Rodízio de carnes",
+      "text": "Reúna a mesa para o churrasco brasileiro de sexta e sábado à noite. Fale connosco para saber quais os cortes disponíveis e o preço do rodízio.",
+      "price": "Sob consulta",
+      "image": "assets/rodizio.webp",
+      "alt": "Espeto de picanha com farofa, vinagrete e lima, imagem ilustrativa",
+      "presentation": "rodizio"
+    }
+  ],
+  "cover": "assets/brasa.webp",
+  "coverAlt": "Picanha sobre a brasa, imagem ilustrativa",
+  "location": "Beiriz",
+  "municipality": "Póvoa de Varzim"
+}

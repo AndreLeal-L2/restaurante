@@ -1,19 +1,28 @@
-# Restaurantes · Planeta Brasil
+# Restaurantes · sites independentes
 
-Abrir index.html diretamente. Não exige servidor, instalação ou chave de API.
+A raiz conserva o modelo aprovado e a publicação anterior. Cada pasta em
+`clientes/` é uma cópia independente. O projeto do Planeta Brasil usa
+`clientes/planeta-brasil`. Os ficheiros públicos são idênticos aos da raiz.
 
-## Deploy estático
+## Criar um site
 
-Usar a branch `main` e a raiz do repositório (`.`) como diretório de publicação. Deixar os comandos de instalação e de build em branco. O `index.html` já está gerado e usa caminhos relativos.
+1. Na raiz do repositório Git, execute `python3 hub.py novo pizzaria-roma`.
+2. Em `clientes/pizzaria-roma/cliente.json`, substitua todos os dados de exemplo, incluindo contactos, Instagram, Maps, preços, horários, imagens e textos alternativos. Os campos opcionais `seoTitle` e `seoDescription` substituem os metadados automáticos. Use por exemplo `"ocultar": ["horarios", "contactos"]` para esconder secções. Também pode ocultar `ementa`. Mantenha pelo menos um serviço para as reservas.
+3. Troque as imagens em `public/assets/`. Em `public/marca.css`, ajuste cores, fontes, `--etchings` (gravuras da faixa, três posições horizontais) e `--location-art` (ilustração local). Ao trocar fontes atualize também o preload em `pagina.tpl`. Edite esse modelo local para outras redes e textos. Remova imagens antigas sem uso.
+4. Execute `python3 hub.py gerar pizzaria-roma` e teste com `python3 -m http.server 8117 --bind 127.0.0.1 --directory clientes/pizzaria-roma/public`. Confira a mensagem e o número do WhatsApp antes de publicar. Inclua o HTML gerado no commit.
+5. Execute `python3 -m unittest` para confirmar a integridade do original e a criação isolada de um cliente.
 
-Depois de alterar `cliente.json` ou `pagina.tpl`, executar `python3 build.py` e incluir o `index.html` atualizado no mesmo commit. Para testar localmente, executar `python3 -m http.server 8117 --bind 127.0.0.1` e abrir [a página local](http://127.0.0.1:8117/).
+## Vercel
 
-## Adaptar a outro restaurante
+Importe o mesmo repo uma vez por restaurante. Escolha Other e Root Directory
+`clientes/pizzaria-roma`, substituindo pelo cliente real. Deixe instalação e build
+vazios. O vercel.json seleciona `public` e ignora builds quando não há mudanças na
+pasta desde o último commit publicado. Sem histórico disponível, o build prossegue.
+Configure o domínio em Settings → Domains no projeto do cliente.
+Para uso comercial, escolha um plano compatível. Não publique a raiz do monorepo
+como novo projeto, pois inclui os dados de todos os sites.
 
-1. Duplicar a pasta. Substituir logo e fotografia em assets (logótipo quadrado, fotografia horizontal 16:9 com o assunto à direita). Trocar as fontes com as respetivas licenças e as cores em marca.css.
-2. Alterar cliente.json. Usar telefone internacional com indicativo e WhatsApp ativo. A nota pode ficar vazia. Os dias vão de 0 (domingo) a 6 (sábado). Usar horas HH:MM no próprio dia. Os pedidos são feitos em intervalos de 30 minutos até meia hora antes do fecho. A zona horária é a do restaurante.
-3. Editar pagina.tpl para outros textos ou secções, site.js para o comportamento e site.css para a apresentação. Executar python3 build.py nesta pasta. O index.html é gerado de novo, incluindo os dados estruturados de restaurante.
-4. Testar no telemóvel e computador. Publicar apenas index.html, assets, site.js e os quatro ficheiros CSS. Não há base de dados nem verificação de lotação. O restaurante confirma cada pedido via WhatsApp. Sem JavaScript, o botão abre uma conversa direta.
+## Referência do modelo original
 
 ## Fontes e validação antes da publicação
 
