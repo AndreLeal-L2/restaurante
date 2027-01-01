@@ -55,9 +55,14 @@ h1{font-size:clamp(88px,10.45vw,160px);line-height:.96;letter-spacing:-.063em;ma
 .pictures{grid-area:1/1/4/2;align-self:center;display:grid;place-items:center;aspect-ratio:1}
 .meal-photo{width:100%;object-fit:contain}
 .meal-photo[data-style="circle"]{aspect-ratio:1;background:var(--color-accent);border-radius:50%;padding:7%}
-.meal-photo[data-style="buffet"]{
- mask-image:radial-gradient(ellipse 39.6% 48.8% at 50% 49.5%,var(--night) 99%,transparent 100%),
+.meal-photo:is([data-style="buffet"],[data-style="rodizio"]){
+ --plate-mask:radial-gradient(ellipse 39.6% 48.8% at 50% 49.5%,var(--night) 99%,transparent 100%),
             radial-gradient(ellipse 50.2% 35% at 50% 59%,var(--night) 95%,transparent 100%);
+ mask-image:var(--plate-mask);
+}
+.meal-photo[data-style="rodizio"]{
+ /* Mantém a ponta do espeto que ultrapassa o círculo. */
+ mask-image:var(--plate-mask),radial-gradient(ellipse 3.2% 3.7% at 86.55% 31.7%,var(--night) 73%,transparent 100%);
 }
 .meals{border-bottom:1px solid var(--line);align-self:center;gap:32px;margin-block:var(--space-lg);flex-wrap:wrap}
 .meals button{font-weight:700;min-height:52px;padding-inline:0;color:var(--muted);border-bottom:3px solid transparent}

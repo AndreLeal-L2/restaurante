@@ -50,9 +50,9 @@
       "title": "Rodízio de carnes",
       "text": "Reúna a mesa para o churrasco brasileiro de sexta e sábado à noite. Fale connosco para saber quais os cortes disponíveis e o preço do rodízio.",
       "price": "Sob consulta",
-      "image": "assets/espeto.webp",
-      "alt": "Espeto de picanha, imagem ilustrativa",
-      "presentation": "circle"
+      "image": "assets/rodizio.webp",
+      "alt": "Espeto de picanha com farofa, vinagrete e lima, imagem ilustrativa",
+      "presentation": "rodizio"
     }
   ],
   "cover": "assets/brasa.webp",
