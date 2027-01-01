@@ -1,0 +1,22 @@
+{
+  "name": "Catraia",
+  "logo": "assets/marca.svg",
+  "headline": ["Por cima", "ou à parte?"],
+  "description": "Francesinhas em Vila do Conde. Na versão Catraia, mergulhe cada dentada no molho.",
+  "seoTitle": "Catraia · Francesinhas em Vila do Conde",
+  "seoDescription": "Descubra a Catraia com molho à parte e a francesinha clássica em Vila do Conde. Consulte os contactos e veja como chegar.",
+  "phone": "+351 932 963 879",
+  "address": "Av. Dr. António Bento Martins Júnior, 445",
+  "city": "4480-915 Vila do Conde",
+  "location": "Vila do Conde",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Catraia+Francesinhas+Av+Dr+Antonio+Bento+Martins+Junior+445+Vila+do+Conde+Portugal",
+  "photo": "assets/catraia.webp",
+  "alt": "Catraia com batatas fritas e molho à parte, imagem ilustrativa",
+  "cover": "assets/francesinha.webp",
+  "coverAlt": "Francesinha com ovo e molho a ser servido, imagem ilustrativa",
+  "zone": "Europe/Lisbon",
+  "services": [],
+  "instagram": "",
+  "cuisine": "Portuguesa",
+  "days": "Terça a domingo"
+}

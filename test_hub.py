@@ -11,13 +11,12 @@ class HubTest(unittest.TestCase):
     def test_isolation(self):
         original = hub.CLIENTS / hub.ORIGINAL / 'public'
         with tempfile.TemporaryDirectory() as temp, patch.object(hub, 'CLIENTS', Path(temp)):
-            hub.create('teste')
             folder = Path(temp) / 'teste'
-            for path in original.rglob('*'):
-                if path.is_file():
-                    relative = path.relative_to(original)
-                    self.assertEqual(path.read_bytes(), (hub.ROOT / relative).read_bytes())
-                    self.assertEqual(path.read_bytes(), (folder / 'public' / relative).read_bytes())
+            # Each restaurant can have its own branding, including its favicon.
+            before = {f: f.read_bytes() for f in original.rglob('*') if f.is_file()}
+            hub.create('teste')
+            for file in hub.PUBLIC:
+                self.assertEqual((hub.ROOT / file).read_bytes(), (folder / 'public' / file).read_bytes())
             config = folder / 'cliente.json'
             data = json.loads(config.read_text())
             data.update(name='Teste & Cia', ocultar=['ementa', 'contactos'],
@@ -31,7 +30,7 @@ class HubTest(unittest.TestCase):
             self.assertNotIn('href="#ementa"', html)
             with self.assertRaises(SystemExit):
                 hub.create('teste')
-            self.assertNotIn('Teste &amp; Cia', (original / 'index.html').read_text())
+            self.assertEqual(before, {f: f.read_bytes() for f in original.rglob('*') if f.is_file()})
 
 
 class PublicacaoTest(unittest.TestCase):
