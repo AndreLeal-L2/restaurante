@@ -76,5 +76,5 @@
  </div>
 </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#inicio">$name</a><small>Demonstração AraraWeb · Imagens geradas por IA</small></div></footer>
+<footer><div class="wrap"><a class="brand" href="#inicio">$name</a></div></footer>
 </body></html>
