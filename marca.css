@@ -6,5 +6,6 @@
  --night:#0d0906;--ivory:#fff7e8;--vellum:#f9edd8;--line:#3a261c38;--hair:#fff7e86b;
  --shadow:#080501c9;--fade:#0d090634;--hover:#ffd36b;--muted:#664d37;
  --font-display:Bodoni,Georgia,serif;--tracking-display:-.048em;--display-weight:500;
- --radius:6px;--etchings:url(assets/gravuras.webp);color-scheme:light
+ --radius:6px;--etchings:url(assets/gravuras.webp);
+ --location-art:url(assets/arcos-vila-do-conde.webp);color-scheme:light
 }

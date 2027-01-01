@@ -25,7 +25,7 @@ Depois de alterar `cliente.json` ou `pagina.tpl`, executar `python3 build.py` e 
 
 ## Versão 8 · Brasa
 
-A fotografia de abertura usa cover e coverAlt. A fotografia junto à morada usa photo e alt. O título da secção de contactos usa location e a faixa de horários usa também municipality. O ficheiro assets/gravuras.webp contém três gravuras decorativas genéricas para a faixa, referidas em marca.css. A imagem da vila não representa a fachada do restaurante.
+A fotografia de abertura usa cover e coverAlt. A fotografia junto à morada usa photo e alt. O título da secção de contactos usa location e a faixa de horários usa também municipality. A faixa dos horários usa as duas primeiras gravuras de assets/gravuras.webp. A localização usa uma ilustração dos Arcos de Vila do Conde, criada com IA. A morada é em Beiriz, Póvoa de Varzim. Para adaptar a ilustração a outro cliente, alterar a variável --location-art em marca.css.
 
 Para mudar a ementa, editar services. Cada refeição com image e alt mostra a sua própria fotografia. Sem image, o site usa photo e alt. O campo presentation admite buffet para o prato recortado com fundo laranja, circle para o espeto e plain para fotografias sem moldura. A imagem estática do almoço está em assets/buffet.webp. As ligações de almoço e jantar selecionam a refeição e o formulário sugere um dia compatível com o serviço. O horário só representa pedidos possíveis e não garante mesa.
 
