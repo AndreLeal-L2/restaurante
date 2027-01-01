@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+__pycache__/
+.hallmark/
+.publicacao/
+studio/
+.vercel/
+.netlify/
+assets/costela.mp4
+assets/costela.webm
+assets/costela.webp
+assets/prato.webp
+assets/prato-animado.webp
+assets/alfa.txt
+assets/alfa.woff2

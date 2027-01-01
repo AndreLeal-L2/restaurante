@@ -1,0 +1,32 @@
+# Restaurantes · Planeta Brasil
+
+Abrir index.html diretamente. Não exige servidor, instalação ou chave de API.
+
+## Deploy estático
+
+Usar a branch `main` e a raiz do repositório (`.`) como diretório de publicação. Deixar os comandos de instalação e de build em branco. O `index.html` já está gerado e usa caminhos relativos.
+
+Depois de alterar `cliente.json` ou `pagina.tpl`, executar `python3 build.py` e incluir o `index.html` atualizado no mesmo commit. Para testar localmente, executar `python3 -m http.server 8117 --bind 127.0.0.1` e abrir [a página local](http://127.0.0.1:8117/).
+
+## Adaptar a outro restaurante
+
+1. Duplicar a pasta. Substituir logo e fotografia em assets (logótipo quadrado, fotografia horizontal 16:9 com o assunto à direita). Trocar as fontes com as respetivas licenças e as cores em marca.css.
+2. Alterar cliente.json. Usar telefone internacional com indicativo e WhatsApp ativo. A nota pode ficar vazia. Os dias vão de 0 (domingo) a 6 (sábado). Usar horas HH:MM no próprio dia. Os pedidos são feitos em intervalos de 30 minutos até meia hora antes do fecho. A zona horária é a do restaurante.
+3. Editar pagina.tpl para outros textos ou secções, site.js para o comportamento e site.css para a apresentação. Executar python3 build.py nesta pasta. O index.html é gerado de novo, incluindo os dados estruturados de restaurante.
+4. Testar no telemóvel e computador. Publicar apenas index.html, assets, site.js e os quatro ficheiros CSS. Não há base de dados nem verificação de lotação. O restaurante confirma cada pedido via WhatsApp. Sem JavaScript, o botão abre uma conversa direta.
+
+## Fontes e validação antes da publicação
+
+- https://www.instagram.com/planetabrasil_restaurante/ — avatar público de 150 px, nome, self-service e rodízio. Pedir autorização e original vetorial. O feed completo não estava disponível.
+- Google Maps, local indicado pelo cliente em 41.3907852, -8.7362343. A fotografia indicada mostra carnes e acompanhamentos. Não foi reproduzida no site. A imagem de picanha é ilustrativa, gerada por IA. Substituir por uma fotografia autorizada e atualizar legenda e alt.
+- https://pt.restaurantguru.com/Restaurante-Planeta-Brasil-Povoa-de-Varzim — morada, telefone, reservas, almoços e horário de jantar. Também indica take-away, cartões e acessibilidade, a validar antes de anunciar.
+- https://localportugal.net/categoria/cozinha-brasileira-internacional/porto — WhatsApp, buffet, diária, bebida e café, rodízio e nota. Validar o preço, inclusões e outras sessões de rodízio com a equipa.
+- https://restaurantes.com.pt/f/planeta-brasil-buffet-brasileiro-30225/ — nota 4,7 e almoços. Omite jantares. A contagem e a pontuação variam por fonte. Rever nota, horários, feriados, ementa, última entrada e número de reservas antes de publicar.
+
+## Versão 8 · Brasa
+
+A fotografia de abertura usa cover e coverAlt. A fotografia junto à morada usa photo e alt. O título da secção de contactos usa location e a faixa de horários usa também municipality. O ficheiro assets/gravuras.webp contém três gravuras decorativas genéricas para a faixa, referidas em marca.css. A imagem da vila não representa a fachada do restaurante.
+
+Para mudar a ementa, editar services. Cada refeição com image e alt mostra a sua própria fotografia. Sem image, o site usa photo e alt. O campo presentation admite buffet para o prato recortado com fundo laranja, circle para o espeto e plain para fotografias sem moldura. A imagem estática do almoço está em assets/buffet.webp. As ligações de almoço e jantar selecionam a refeição e o formulário sugere um dia compatível com o serviço. O horário só representa pedidos possíveis e não garante mesa.
+
+A direção visual segue MengTo/Skills na revisão e822e1e, com Image to Code, Editorial Service Booking e No AI Design Slop. A tipografia usa Bodoni Moda e Manrope, ambas com licença OFL incluída. As imagens dos pratos são ilustrativas. Confirmar com o restaurante o número de porta, horários e preços antes de divulgar ao público.
