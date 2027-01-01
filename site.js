@@ -47,6 +47,54 @@ document.querySelectorAll('[data-meal]').forEach(link => {
 chooseMeal(0)
 meals.hidden = false
 
+const strip = byId('horarios')
+const rotation = byId('rotation')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const rotationKey = 'horarios.rotationStopped'
+let stopped = false
+try { stopped = localStorage.getItem(rotationKey) === 'yes' } catch {}
+
+function setRotation(running) {
+  strip.classList.toggle('rotating', running)
+  // Only an explicit play action overrides the device's reduced motion setting.
+  strip.querySelectorAll('.print').forEach(image => {
+    image.classList.toggle('keep-motion', running && reducedMotion.matches)
+  })
+  rotation.title = running ? 'Parar rotação das imagens' : 'Iniciar rotação das imagens'
+  rotation.setAttribute('aria-label', rotation.title)
+}
+setRotation(!stopped && !reducedMotion.matches)
+rotation.hidden = false
+rotation.onclick = () => {
+  stopped = strip.classList.contains('rotating')
+  setRotation(!stopped)
+  try { localStorage.setItem(rotationKey, stopped ? 'yes' : 'no') } catch {}
+}
+reducedMotion.addEventListener('change', () => setRotation(!stopped && !reducedMotion.matches))
+
+if ('IntersectionObserver' in window) {
+  const visibility = new IntersectionObserver(([entry]) => {
+    strip.classList.toggle('in-view', entry.isIntersecting)
+  })
+  visibility.observe(strip)
+
+  // Content stays visible without JavaScript and enters just once per visit.
+  const entrance = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      const el = entry.target
+      entrance.unobserve(el)
+      if (reducedMotion.matches || el.matches(':focus-within')) continue
+      el.classList.add('arrived')
+      el.addEventListener('focusin', () => el.classList.remove('arrived'), {once:true})
+    }
+  })
+  document.querySelectorAll('.info a, .menu > *, #contactos .wrap > *, footer .wrap')
+    .forEach(el => entrance.observe(el))
+} else {
+  strip.classList.add('in-view')
+}
+
 const dialog = document.querySelector('dialog')
 const date = byId('date')
 const time = byId('time')

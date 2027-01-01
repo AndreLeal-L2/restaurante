@@ -7,10 +7,10 @@
 <meta name="description" content="$description Consulte a ementa, veja os horários e peça uma reserva.">
 <link rel="preload" href="assets/bodoni.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="$logo">
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 <script type="application/ld+json">$schema</script>
 <script type="application/json" id="config">$config</script>
-<script defer src="site.js?v=8"></script>
+<script defer src="site.js?v=11"></script>
 </head>
 <body>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -43,7 +43,13 @@
 </header>
 <main>
 <section id="horarios" aria-label="Horários e localização">
-<div class="wrap info">$schedule
+<button id="rotation" type="button" aria-controls="details" hidden>
+ <svg aria-hidden="true" viewBox="0 0 24 24">
+  <path class="pause" d="M8 5v14M16 5v14"/>
+  <path class="play" d="M7 4l13 8-13 8z"/>
+ </svg>
+</button>
+<div class="wrap info" id="details">$schedule
  <a href="$maps"><span class="print" aria-hidden="true"></span><span><strong>Localização</strong>$location<br>$municipality</span></a>
 </div>
 </section>

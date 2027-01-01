@@ -39,7 +39,22 @@ h1{font-size:clamp(88px,10.45vw,160px);line-height:.96;letter-spacing:-.063em;ma
 .actions{gap:36px;font-size:clamp(16px,1.21vw,19px)}
 .text-link{text-decoration:underline;text-underline-offset:var(--space-xs)}
 .sun{position:absolute;bottom:7%;right:0;width:clamp(88px,9vw,140px);height:auto;color:var(--ivory);stroke-width:1.6;filter:drop-shadow(0 1px 3px var(--night))}
-#horarios{background:var(--vellum);border-bottom:1px solid var(--line)}
+#horarios{position:relative;background:var(--vellum);border-bottom:1px solid var(--line)}
+#rotation{position:absolute;z-index:1;right:max(6px,calc((100% - 1490px)/2));top:6px;display:grid;place-items:center;width:44px;padding:0;border-radius:50%}
+#rotation svg{width:34px;height:34px;border:1px solid var(--muted);border-radius:50%;padding:7px;stroke-width:3.5}
+#rotation:hover svg,#rotation:focus-visible svg{background:var(--color-accent);border-color:transparent}
+#rotation .play{fill:currentColor;stroke-width:1}
+.rotating .play,#horarios:not(.rotating) .pause{display:none}
+.rotating .print{animation:turn 6.6s ease-in-out infinite paused}
+.rotating.in-view .print{animation-play-state:running}
+.rotating a:nth-child(2) .print{animation-delay:-4.4s}
+.rotating a:nth-child(3) .print{animation-delay:-2.2s}
+@keyframes turn{
+ 0%{transform:perspective(520px) translateY(0) rotateY(0turn)}
+ 33.333%{transform:perspective(520px) translateY(-5px) rotateY(1turn)}
+ 66.667%{transform:perspective(520px) translateY(3px) rotateY(1turn)}
+ 100%{transform:perspective(520px) translateY(0) rotateY(1turn)}
+}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));padding-block:32px}
 .info a{padding-inline:8%;gap:5%;line-height:1.5}
 .info a+a{border-left:1px solid var(--line)}
@@ -150,12 +165,26 @@ body:has(dialog[open]){overflow:hidden}
  html{scroll-behavior:smooth}
  .intro h1,.intro p,.actions{animation:enter .72s var(--ease-out) backwards}
  .intro p{animation-delay:.1s}.actions{animation-delay:.18s}
- .btn,.info .print{transition:transform .2s var(--ease-out)}
+ .btn{transition:transform .2s var(--ease-out)}
  .btn:hover{transform:translateY(-2px)}
- .info a:hover .print{transform:translateY(-3px)}
  .panels article:not([hidden]),dialog[open]{animation:enter .46s var(--ease-out)}
  header .cover{animation:warm 4s var(--ease-out)}
+ .arrived{animation:rise .75s var(--ease-out) backwards}
+ .info a:nth-child(2),.meals,#contactos p{animation-delay:80ms}
+ .info a:nth-child(3),.panels,#contactos .map{animation-delay:150ms}
+ #contactos .direct,#contactos .rating{animation-delay:220ms}
+ .pictures.arrived{animation-name:serve;animation-duration:1s}
+ @supports (animation-timeline:view()){
+  header{view-timeline:--hero}
+  header .cover{animation:warm 4s var(--ease-out),drift linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 100%}
+  #contactos{view-timeline:--visit}
+  #contactos .cover{animation:approach linear both;animation-timeline:--visit;animation-range:entry 0% cover 70%}
+ }
 }
+@keyframes drift{to{translate:0 12%}}
+@keyframes approach{from{scale:1.13}to{scale:1}}
+@keyframes rise{from{opacity:.12;transform:translateY(32px)}}
+@keyframes serve{from{opacity:.5;transform:translateY(30px) scale(.91)}}
 @keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes warm{from{transform:scale(1.035)}to{transform:scale(1)}}
 .btn:active{transform:translateY(1px)}
