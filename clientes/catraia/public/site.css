@@ -238,7 +238,7 @@ header:after,#contactos:after{display:none}
 .bar{border:0;min-height:88px}
 .logo{width:148px;border-radius:0}
 .hero-photo{position:absolute;inset:88px 0 0 48%;overflow:hidden;clip-path:polygon(7% 0,100% 0,100% 100%,0 100%)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:55% 61%;transform:scale(1.19)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:55% 61%;}
 h1,h2,.info strong,footer .brand{text-transform:uppercase;font-weight:400;letter-spacing:-.012em}
 h1{font-size:min(7vw,107px);line-height:1.08}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px;color:#ffda93}
@@ -249,9 +249,7 @@ h1{font-size:min(7vw,107px);line-height:1.08}
 .menu{column-gap:5%;grid-template-columns:45% 50%;padding-block:6vw}
 .menu h2{color:var(--night);font-size:clamp(48px,5vw,82px)}
 .pictures{overflow:hidden;border-radius:12px}
-.pictures .meal-photo{border-radius:0;transform:scale(1.15);object-position:center}
-.pictures [data-photo="0"]{transform:scale(1.28);object-position:59% center}
-.pictures [data-photo="2"]{transform:scale(1.36);object-position:left center}
+.pictures .meal-photo{border-radius:0;object-position:center}
 .panels [role="tabpanel"]{display:block!important}
 .panels .btn{margin-top:16px}
 .panels p{font-size:16px}
@@ -261,15 +259,11 @@ th:first-child{text-align:left;padding-left:0;white-space:normal}
 thead th{font-size:13px;color:#a62024}
 tbody tr{border-top:2px dotted #b99b80}
 tbody th small{display:block;font-weight:400;font-size:13px;color:#61403b}
-.galeria{display:grid;grid-template-columns:1fr 1fr}
-.galeria img{width:100%;height:30vw;object-fit:cover;object-position:center 55%}
 #contactos .wrap{padding-block:5vw}
 #contactos h2{font-size:clamp(42px,6vw,92px)}
 @media(max-width:950px){
 .menu{grid-template-columns:1fr;padding-block:44px}
 .pictures{grid-area:3/1;aspect-ratio:1.45;max-width:550px;justify-self:center;margin-bottom:24px}
-.pictures [data-photo="2"]{object-position:center 70%;transform:scale(1.38)}
-.pictures [data-photo="0"]{transform:scale(1.4);object-position:center 65%}
 .bar{min-height:76px}.logo{width:115px}.hero-photo{top:76px}
 }
 @media(max-width:680px){
@@ -282,11 +276,8 @@ h1{font-size:14vw}
 .meals{gap:20px}
 th,td{font-size:clamp(11px,3.4vw,15px);padding-left:5px}
 thead th,tbody th small{font-size:clamp(10px,3vw,13px)}
-.galeria img{height:55vw}
 #contactos .wrap{padding-block:44px}
 }
 .logo{clip-path:polygon(7% 19%,93% 19%,93% 78%,50% 87%,7% 78%)}
 .panels [role="tabpanel"][hidden]{display:none!important}
-.galeria{overflow:hidden}
-.galeria img:first-child{transform:translateX(-1%) scale(1.02)}
 @media(min-width:950px){#contactos .wrap{display:grid;grid-template-columns:55% 45%;align-items:center}#contactos h2{grid-row:1/5}#contactos p{margin-block:10px}}
