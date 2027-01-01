@@ -19,6 +19,12 @@ document.addEventListener('keydown', event => {
 const meals = document.querySelector('.meals')
 const tabs = Array.from(meals.children)
 const media = document.querySelectorAll('[data-photo]')
+function alignMealIndicator() {
+  const active = meals.querySelector('[aria-selected="true"]')
+  meals.style.setProperty('--tab-x', active.offsetLeft + 'px')
+  meals.style.setProperty('--tab-y', active.offsetTop + active.offsetHeight - 3 + 'px')
+  meals.style.setProperty('--tab-width', active.offsetWidth + 'px')
+}
 function chooseMeal(index) {
   tabs.forEach((tab, i) => {
     tab.setAttribute('aria-selected', String(i === index))
@@ -26,6 +32,7 @@ function chooseMeal(index) {
     byId('panel-' + i).hidden = i !== index
   })
   for (const photo of media) photo.hidden = Number(photo.dataset.photo) !== index
+  alignMealIndicator()
 }
 meals.setAttribute('role','tablist')
 tabs.forEach((tab, i) => {
@@ -45,8 +52,10 @@ byId('details').addEventListener('click', event => {
   const link = event.target.closest('[data-meal]')
   if (link) chooseMeal(Number(link.dataset.meal))
 })
-chooseMeal(0)
 meals.hidden = false
+chooseMeal(0)
+const tabLayout = new ResizeObserver(alignMealIndicator)
+for (const element of [meals, ...tabs]) tabLayout.observe(element)
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 

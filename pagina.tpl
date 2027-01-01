@@ -7,10 +7,10 @@
 <meta name="description" content="$description Consulte a ementa, veja os horários e peça uma reserva.">
 <link rel="preload" href="assets/bodoni.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="$logo">
-<link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="site.css?v=13">
 <script type="application/ld+json">$schema</script>
 <script type="application/json" id="config">$config</script>
-<script defer src="site.js?v=12"></script>
+<script defer src="site.js?v=13"></script>
 </head>
 <body>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
