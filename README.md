@@ -1,4 +1,4 @@
-# Restaurantes · sites independentes
+# AraraWeb · hub de demonstrações
 
 A raiz conserva o modelo aprovado e a publicação anterior. Cada pasta em
 `clientes/` é uma cópia independente. O projeto do Planeta Brasil usa
@@ -12,15 +12,17 @@ A raiz conserva o modelo aprovado e a publicação anterior. Cada pasta em
 4. Execute `python3 hub.py gerar pizzaria-roma` e teste com `python3 -m http.server 8117 --bind 127.0.0.1 --directory clientes/pizzaria-roma/public`. Confira a mensagem e o número do WhatsApp antes de publicar. Inclua o HTML gerado no commit.
 5. Execute `python3 -m unittest` para confirmar a integridade do original e a criação isolada de um cliente.
 
-## Vercel
+## Hub na Vercel
 
-Importe o mesmo repo uma vez por restaurante. Escolha Other e Root Directory
-`clientes/pizzaria-roma`, substituindo pelo cliente real. Deixe instalação e build
-vazios. O vercel.json seleciona `public` e ignora builds quando não há mudanças na
-pasta desde o último commit publicado. Sem histórico disponível, o build prossegue.
-Configure o domínio em Settings → Domains no projeto do cliente.
-Para uso comercial, escolha um plano compatível. Não publique a raiz do monorepo
-como novo projeto, pois inclui os dados de todos os sites.
+Adicione a pasta do restaurante à lista em `demos.json` apenas quando estiver pronto.
+Execute `python3 publicar.py` e `python3 -m http.server 8117 --bind 127.0.0.1 --directory dist`.
+A pasta dist é regenerada. A raiz apresenta o catálogo público e cada restaurante
+tem um link direto como `/planeta-brasil/`. Noindex não é controlo de acesso.
+
+Use um único projeto Vercel, com a raiz do repo e preset Other. O vercel.json da
+raiz seleciona o comando e a saída. Só o conteúdo de public dos clientes listados
+entra no catálogo. As configurações individuais continuam disponíveis para
+publicação separada. Para prospeção comercial use um plano compatível.
 
 ## Referência do modelo original
 
